@@ -69,7 +69,8 @@ shareable HTML map to disk.
   colname_voucher = NULL,
   colname_collected = NULL,
   colname_station = NULL,
-  colname_census_year = NULL
+  colname_census_year = NULL,
+  report_url = NULL
 )
 </code></pre>
 
@@ -280,6 +281,15 @@ filter by <code>station_name</code> and as the plot code.</p>
 <td>
 <p>MONITORA only. Column with the census year or
 date. Only the most recent census is plotted.</p>
+</td></tr>
+<tr><td><code id="report_url">report_url</code></td>
+<td>
+<p>Optional link to the field report made by
+<code>forplot_balance()</code> for the same plot, as a path relative to the map file
+(e.g. <code>"index.html"</code>) or a full URL. When given, the map header shows a
+&quot;Back to the report&quot; button. Pass the matching <code>map_url</code> to
+<code>forplot_balance()</code> so each page links to the other. The default
+<code>NULL</code> adds no button.</p>
 </td></tr>
 </table>
 
@@ -530,7 +540,8 @@ HTML/PDF reports and an Excel summary workbook.
   colname_voucher = NULL,
   colname_collected = NULL,
   colname_station = NULL,
-  colname_census_year = NULL
+  colname_census_year = NULL,
+  map_url = NULL
 )
 </code></pre>
 
@@ -707,6 +718,16 @@ filter by <code>station_name</code> and as the plot code.</p>
 <td>
 <p>MONITORA only. Column with the census year or
 date. Only the most recent census is plotted.</p>
+</td></tr>
+<tr><td><code id="map_url">map_url</code></td>
+<td>
+<p>Optional link to the interactive map made by
+<code>forplot_map()</code> for the same plot, as a path relative to the report file
+(e.g. <code>"map.html"</code>) or a full URL. When given, the report opens with a
+large &quot;Open the interactive map&quot; button on its first page and a &quot;Map&quot; link
+in the top bar; neither is printed in the PDF. Pass the matching
+<code>report_url</code> to <code>forplot_map()</code> for the way back. The default
+<code>NULL</code> adds no link.</p>
 </td></tr>
 </table>
 
